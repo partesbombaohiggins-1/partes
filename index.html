@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#051d13">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Partes Bomba">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <title>Central Operativa de Partes — Primera Compañía Bomba O'Higgins</title>
+  <style>
+    :root {
+      --verde: #006B3F;
+      --verde-medio: #0b4f32;
+      --verde-oscuro: #051d13;
+      --verde-suave: #ebf5ef;
+      --verde-borde: #b7d7c5;
+      --rojo: #b91c1c;
+      --rojo-oscuro: #881313;
+      --rojo-suave: #fef2f2;
+      --oro: #c59b3c;
+      --oro-claro: #f5e6bf;
+      --fondo: #d7e0db;
+      --fondo-grad: #edf2ef;
+      --superficie: #ffffff;
+      --superficie-alt: #f7faf8;
+      --superficie-card: #fcfdfd;
+      --borde: #cbd7d0;
+      --borde-fuerte: #9eb3a8;
+      --texto: #0f1914;
+      --texto-sec: #33443b;
+      --texto-mutado: #55685e;
+      --sombra-shell: 0 18px 44px rgba(5, 29, 19, 0.16);
+      --sombra-card: 0 4px 14px rgba(5, 29, 19, 0.06);
+      --sombra-elevada: 0 12px 26px rgba(0, 107, 63, 0.16);
+      --radio: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0, 107, 63, 0.09), transparent 38%),
+        linear-gradient(180deg, #cad5cf 0%, var(--fondo) 45%, var(--fondo-grad) 100%);
+      color: var(--texto);
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      padding: 8px 8px calc(24px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+    }
+
+    @media (min-width: 768px) {
+      body { padding: 26px 22px 54px; }
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--superficie);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra-shell);
+      border: 1px solid rgba(167, 186, 176, 0.85);
+      overflow: hidden;
+    }
+
+    /* AVISO DE CONEXIÓN / BORRADOR */
+    .offline-bar {
+      display: none;
+      background: #7f1d1d;
+      color: #ffffff;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+    }
+
+    .offline-bar.visible { display: block; }
+
+    /* CABECERA INSTITUCIONAL COMPACTA EN MÓVIL */
+    .topbar {
+      position: relative;
+      background:
+        radial-gradient(circle at 92% 12%, rgba(197, 155, 60, 0.22), transparent 44%),
+        linear-gradient(130deg, var(--verde-oscuro) 0%, #093522 52%, var(--verde) 100%);
+      color: #ffffff;
+      padding: 16px 14px 16px;
+      border-bottom: 4px solid var(--rojo);
+    }
+
+    @media (min-width: 768px) {
+      .topbar { padding: 24px 34px 22px; }
+    }
+
+    .topbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    .emblema-cia {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+      border: 1.5px solid rgba(245, 230, 191, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 14px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .emblema-cia { width: 58px; height: 58px; }
+    }
+
+    .emblema-num {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+    }
+
+    .emblema-sub {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--oro-claro);
+      margin-top: 2px;
+    }
+
+    .topbar-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #b7e4cc;
+      margin-bottom: 2px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 768px) {
+      .topbar h1 { font-size: 24px; }
+    }
+
+    .topbar p {
+      margin: 3px 0 0;
+      font-size: 11.5px;
+      color: #dcefe4;
+    }
+
+    @media (min-width: 768px) {
+      .topbar p { font-size: 13px; }
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-cia {
+      background: rgba(5, 29, 19, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-vivo {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    /* BARRA DE NAVEGACIÓN TÁCTIL PEGAJOSA */
+    .nav-strip {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px;
+      background: rgba(241, 246, 243, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borde);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-strip::-webkit-scrollbar { display: none; }
+
+    @media (min-width: 768px) {
+      .nav-strip { padding: 10px 34px; }
+    }
+
+    .nav-tab {
+      border: 1px solid var(--borde);
+      background: #ffffff;
+      color: var(--texto-sec);
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--verde-oscuro);
+      color: #ffffff;
+      border-color: var(--verde-oscuro);
+      box-shadow: 0 3px 8px rgba(5, 29, 19, 0.22);
+    }
+
+    .panel {
+      display: none;
+      padding: 16px 12px 26px;
+    }
+
+    @media (min-width: 768px) {
+      .panel { padding: 28px 34px 36px; }
+    }
+
+    .panel.active { display: block; }
+
+    /* PANTALLA INICIAL */
+    .inicio-header {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .inicio-header h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--verde-oscuro);
+    }
+
+    .inicio-header p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--texto-mutado);
+    }
+
+    .selector-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .selector-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .choice-card {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8f6 100%);
+      border: 1.5px solid var(--borde);
+      border-top: 5px solid var(--verde);
+      border-radius: 13px;
+      padding: 18px 16px;
+      min-height: 152px;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--sombra-card);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .choice-card.card-rescate { border-top-color: var(--rojo); }
+    .choice-card.card-asistencia { border-top-color: var(--oro); }
+
+    .choice-card:active {
+      transform: scale(0.99);
+      border-color: var(--verde);
+      background: var(--verde-suave);
+    }
+
+    @media (min-width: 768px) {
+      .choice-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--verde);
+        box-shadow: var(--sombra-elevada);
+      }
+    }
+
+    .choice-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .choice-idx {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--rojo);
+      background: var(--rojo-suave);
+      border: 1px solid #fecaca;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .choice-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--verde);
+      background: var(--verde-suave);
+      border: 1px solid var(--verde-borde);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--verde-oscuro);
+      margin-bottom: 6px;
+    }
+
+    .choice-card span {
+      display: block;
+      font-size: 13px;
+      color: var(--texto-mutado);
+      line-height: 1.45;
+    }
+
+    .choice-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px dashed var(--borde);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--verde);
+    }
+
+    /* BARRA SUPERIOR DE FORMULARIO */
+    .panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #f3f7f5 0%, #ffffff 100%);
+      border: 1px solid var(--borde);
+      border-left: 5px solid var(--rojo);
+      border-radius: 10px;
+      box-shadow: var(--sombra-card);
+    }
+
+    .panel-bar h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--verde-oscuro);
+    }
+
+    .panel-bar small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--texto-mutado);
+      margin-top: 2px;
+    }
+
+    .panel-bar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .panel-bar-actions { width: auto; }
+    }
+
+    /* ENCABEZADOS DE SECCIÓN */
+    .sec-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #e5f3eb 0%, #f5faf7 100%);
+      border: 1px solid var(--verde-borde);
+      border-left: 5px solid var(--verde);
+      color: var(--verde-oscuro);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      margin: 22px 0 10px;
+    }
+
+    .sec-banner.sec-alerta {
+      background: linear-gradient(90deg, #fef2f2 0%, #fff9f9 100%);
+      border-color: #fecaca;
+      border-left-color: var(--rojo);
+      color: #7f1d1d;
+    }
+
+    .sec-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: normal;
+      background: #ffffff;
+      color: var(--verde);
+      border: 1px solid var(--verde-borde);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .form-card {
+      background: var(--superficie-card);
+      border: 1px solid var(--borde);
+      border-radius: 11px;
+      padding: 14px;
+      box-shadow: var(--sombra-card);
+    }
+
+    @media (min-width: 768px) {
+      .form-card { padding: 20px; }
+    }
+
+    .sub-card {
+      background: #f5f9f7;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .sub-card { padding: 15px 16px; margin-top: 14px; }
+    }
+
+    .sub-card-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--verde-medio);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #dce6e0;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 15px; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+
+    @media (min-width: 920px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+
+    .field { margin-bottom: 12px; }
+    .grid-2 .field,
+    .grid-3 .field,
+    .grid-4 .field { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #24332b;
+      margin-bottom: 5px;
+    }
+
+    /* 16px EN MÓVIL EVITA ZOOM AUTOMÁTICO DE SAFARI / CHROME */
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--borde-fuerte);
+      border-radius: 9px;
+      font-size: 16px;
+      background: #ffffff;
+      color: var(--texto);
+      appearance: none;
+      -webkit-appearance: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2324332b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 38px;
+    }
+
+    @media (min-width: 768px) {
+      input[type="text"],
+      input[type="number"],
+      input[type="date"],
+      input[type="time"],
+      select,
+      textarea {
+        min-height: 44px;
+        font-size: 14px;
+      }
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--verde);
+      box-shadow: 0 0 0 3px rgba(0, 107, 63, 0.18);
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    /* CHECKBOXES TÁCTILES GRANDES PARA PULGAR */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .check-grid {
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+        gap: 9px;
+      }
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 9px 11px;
+      background: #ffffff;
+      border: 1.5px solid var(--borde);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: normal;
+      color: var(--texto);
+      cursor: pointer;
+      margin: 0;
+      touch-action: manipulation;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .check-pill:has(input:checked) {
+      border-color: var(--verde);
+      background: var(--verde-suave);
+      color: var(--verde-oscuro);
+      font-weight: 700;
+    }
+
+    .check-pill input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-height: 20px;
+      accent-color: var(--verde);
+      margin: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .buscador-wrap {
+      position: relative;
+      scroll-margin-top: 66px;
+    }
+
+    .sugerencias {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: #ffffff;
+      border: 2px solid var(--verde);
+      border-radius: 10px;
+      max-height: 230px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      z-index: 45;
+      display: none;
+      box-shadow: 0 16px 32px rgba(5, 29, 19, 0.24);
+    }
+
+    .sug-item {
+      padding: 13px 14px;
+      min-height: 48px;
+      cursor: pointer;
+      font-size: 14.5px;
+      border-bottom: 1px solid #eef2f0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      touch-action: manipulation;
+    }
+
+    .sug-item:last-child { border-bottom: none; }
+    .sug-item:active,
+    .sug-item:hover { background: var(--verde-suave); }
+
+    .badge {
+      display: inline-block;
+      background: var(--rojo);
+      color: #ffffff;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+
+    .badge-sec { background: #334155; }
+
+    .table-wrap {
+      margin-top: 10px;
+      border: 1.5px solid var(--borde);
+      border-radius: 9px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #ffffff;
+      box-shadow: var(--sombra-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 310px;
+    }
+
+    th,
+    td {
+      padding: 10px 9px;
+      border-bottom: 1px solid #e6ece9;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    @media (min-width: 768px) {
+      th, td { padding: 10px 12px; }
+    }
+
+    th {
+      background: var(--verde-oscuro);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    .text-center { text-align: center; }
+
+    .btn-del {
+      background: #fef2f2;
+      color: var(--rojo);
+      border: 1.5px solid #fecaca;
+      border-radius: 8px;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 5px 11px;
+      cursor: pointer;
+      font-weight: 800;
+      touch-action: manipulation;
+    }
+
+    .btn-del:active,
+    .btn-del:hover { background: #fee2e2; }
+
+    .btn-add {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      min-height: 46px;
+      background: var(--verde-suave);
+      color: var(--verde-oscuro);
+      border: 1.5px solid var(--verde);
+      padding: 10px 15px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    @media (min-width: 640px) {
+      .btn-add { width: auto; }
+    }
+
+    .btn-add:active,
+    .btn-add:hover { background: #d7ecdf; }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 50px;
+      margin: 14px 0 6px;
+      padding: 12px 14px;
+      background: #f4f8f6;
+      border: 1.5px solid var(--borde);
+      border-radius: 9px;
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: normal;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      touch-action: manipulation;
+    }
+
+    .switch-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-height: 22px;
+      accent-color: var(--verde);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .d-none { display: none !important; }
+
+    .dinamico-box {
+      border: 1.5px solid var(--borde);
+      border-left: 5px solid var(--rojo);
+      background: #fbfdfc;
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      box-shadow: var(--sombra-card);
+    }
+
+    @media (min-width: 768px) {
+      .dinamico-box { padding: 16px 18px; }
+    }
+
+    .dinamico-box.borde-verde { border-left-color: var(--verde); }
+
+    .dinamico-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e1eae5;
+    }
+
+    .dinamico-head h4 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: var(--verde-oscuro);
+    }
+
+    .asistencia-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      scroll-margin-top: 66px;
+    }
+
+    .asistencia-bar input { flex: 1 1 100%; }
+
+    @media (min-width: 640px) {
+      .asistencia-bar input { flex: 1 1 240px; }
+    }
+
+    .asistencia-acciones {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .asistencia-acciones { width: auto; }
+    }
+
+    .contador-pill {
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde));
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .btn-sec {
+      background: #ffffff;
+      color: var(--verde-oscuro);
+      border: 1.5px solid var(--borde-fuerte);
+      min-height: 42px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      touch-action: manipulation;
+    }
+
+    .btn-sec:active,
+    .btn-sec:hover {
+      background: var(--verde-suave);
+      border-color: var(--verde);
+    }
+
+    .btn-sec-danger {
+      color: var(--rojo);
+      border-color: #fecaca;
+      background: #fffafa;
+    }
+
+    .tabla-scroll {
+      max-height: 60vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1.5px solid var(--borde);
+      border-radius: 9px;
+    }
+
+    .tabla-scroll thead th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .tabla-scroll tbody tr {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    tr.presente { background: #e6f6ed; }
+
+    .chk-pres {
+      width: 24px;
+      height: 24px;
+      min-height: 24px;
+      accent-color: var(--verde);
+      cursor: pointer;
+    }
+
+    .btn-enviar {
+      margin-top: 24px;
+      width: 100%;
+      min-height: 56px;
+      padding: 16px 22px;
+      background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde) 100%);
+      color: #ffffff;
+      border: none;
+      border-bottom: 3px solid var(--verde-oscuro);
+      border-radius: 11px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 8px 20px rgba(0, 107, 63, 0.26);
+    }
+
+    .btn-enviar:active:not(:disabled) { transform: scale(0.99); }
+    .btn-enviar:disabled {
+      background: #94a3b8;
+      border-bottom-color: #64748b;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .alerta {
+      margin-top: 14px;
+      padding: 14px 15px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .alerta.ok {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1.5px solid #86efac;
+      display: block;
+    }
+
+    .alerta.err {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border: 1.5px solid #fca5a5;
+      display: block;
+    }
+
+    /* PWA: PIN, COLA DE ENVÍO E INSTALACIÓN */
+    .cola-bar, .install-bar { display:none; font-size:13px; font-weight:700; padding:9px 14px;
+      text-align:center; }
+    .cola-bar { background:#92400e; color:#fff; }
+    .cola-bar.visible { display:block; }
+    .cola-bar button { margin-left:8px; padding:4px 10px; border-radius:6px; border:0; font-weight:700; }
+    .install-bar { background:var(--oro-claro); color:var(--verde-oscuro); }
+    .install-bar.visible { display:block; }
+    .install-bar button { margin-left:8px; padding:4px 10px; border-radius:6px; border:0; font-weight:700; }
+
+    /* LOGO INSTITUCIONAL EN EL ENCABEZADO */
+    .emblema-cia { width:auto; height:56px; background:none; border:0; box-shadow:none; border-radius:0; }
+    .emblema-cia img { height:100%; width:auto; display:block; filter:drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
+    @media (min-width: 768px) { .emblema-cia { width:auto; height:70px; } }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="offline-banner" class="offline-bar">
+      Sin conexión a internet — Puedes seguir llenando el parte. Se enviará solo cuando vuelva la señal.
+    </div>
+    <div id="cola-bar" class="cola-bar"><span id="cola-texto"></span><button type="button" id="cola-btn">Reintentar</button></div>
+    <div id="install-bar" class="install-bar"><span id="install-texto"></span><button type="button" id="install-btn">Instalar</button><button type="button" id="install-cerrar">✕</button></div>
+
+    <header class="topbar">
+      <div class="topbar-top">
+        <div class="topbar-brand">
+          <div class="emblema-cia" aria-hidden="true"><img src="icons/logo.png" alt=""></div>
+          <div>
+            <div class="topbar-kicker">Cuerpo de Bomberos de Rancagua</div>
+            <h1>Primera Compañía Bomba O'Higgins</h1>
+            <p>Central Digital de Partes · B1 · BH1 · H1</p>
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <div class="pill-cia"><span class="dot-vivo"></span>Operativo</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-strip" aria-label="Navegación de secciones">
+      <button type="button" class="nav-tab active" data-nav="panel-inicio">Inicio</button>
+      <button type="button" class="nav-tab" data-nav="panel-general">01 · Servicio</button>
+      <button type="button" class="nav-tab" data-nav="panel-vehicular">02 · Rescate</button>
+      <button type="button" class="nav-tab" data-nav="panel-asistencia">03 · Asistencia</button>
+    </nav>
+
+    <!-- 0. SELECCIÓN INICIAL -->
+    <section id="panel-inicio" class="panel active">
+      <div class="inicio-header">
+        <h2>Selecciona el tipo de parte</h2>
+        <p>Elige la planilla oficial correspondiente. Los datos se respaldan automáticamente mientras completas el formulario.</p>
+      </div>
+
+      <div class="selector-grid">
+        <button type="button" class="choice-card" data-target="panel-general">
+          <div>
+            <div class="choice-top">
+              <span class="choice-idx">01</span>
+              <span class="choice-tag">Servicio General</span>
+            </div>
+            <strong>Parte de Servicio</strong>
+            <span>Informe completo de servicio: antecedentes, inmueble/vehículo, origen y causa, gas/MatPel, daños, instituciones, mando, seguros y resumen.</span>
+          </div>
+          <div class="choice-footer">
+            <span>Abrir planilla</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button type="button" class="choice-card card-rescate" data-target="panel-vehicular">
+          <div>
+            <div class="choice-top">
+              <span class="choice-idx">02</span>
+              <span class="choice-tag">Rescate Vehicular</span>
+            </div>
+            <strong>Parte de Rescate</strong>
+            <span>Informe de rescate vehicular: lugar y tipo de accidente, vehículos y conductores, ocupantes, material menor usado, mando, apoyo y voluntarios.</span>
+          </div>
+          <div class="choice-footer">
+            <span>Abrir planilla</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button type="button" class="choice-card card-asistencia" data-target="panel-asistencia">
+          <div>
+            <div class="choice-top">
+              <span class="choice-idx">03</span>
+              <span class="choice-tag">Nómina</span>
+            </div>
+            <strong>Parte de Asistencia</strong>
+            <span>Citación o actividad, pase de lista táctil de voluntarios de compañía, contador de presentes y observaciones.</span>
+          </div>
+          <div class="choice-footer">
+            <span>Abrir planilla</span>
+            <span>→</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 1. PARTE DE SERVICIO -->
+    <section id="panel-general" class="panel">
+      <div class="panel-bar">
+        <div>
+          <h2>01 · Parte de Servicio</h2>
+          <small>Informe de Servicio — Primera Compañía "Bomba O'Higgins"</small>
+        </div>
+        <div class="panel-bar-actions">
+          <button type="button" class="btn-sec btn-volver">← Inicio</button>
+          <button type="button" class="btn-sec btn-sec-danger" id="btn-limpiar-general">Limpiar borrador</button>
+        </div>
+      </div>
+
+      <form id="form-general">
+        <div class="sec-banner">
+          <span>A. Identificación del Servicio y Remisión</span>
+        </div>
+        <div class="form-card">
+          <div class="grid-4">
+            <div class="field">
+              <label for="gen-servicio">Servicio / Clave</label>
+              <input type="text" id="gen-servicio" placeholder="Ej: 10-0, 10-1, 10-2">
+            </div>
+            <div class="field">
+              <label for="gen-fecha">Fecha</label>
+              <input type="date" id="gen-fecha" required>
+            </div>
+            <div class="field">
+              <label for="gen-hora">Hora</label>
+              <input type="time" id="gen-hora" required>
+            </div>
+            <div class="field">
+              <label for="gen-sector">Sector</label>
+              <input type="text" id="gen-sector" placeholder="Sector operacional">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label>Material Mayor de Compañía Concurrente</label>
+            <div class="check-grid">
+              <label class="check-pill"><input type="checkbox" name="gen-mm-cia" value="B1"> B1</label>
+              <label class="check-pill"><input type="checkbox" name="gen-mm-cia" value="BH1"> BH1</label>
+              <label class="check-pill"><input type="checkbox" name="gen-mm-cia" value="H1"> H1</label>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-top: 12px; margin-bottom: 0;">
+            <div class="field">
+              <label for="gen-enviado-al">Enviado al</label>
+              <input type="text" id="gen-enviado-al" placeholder="Destinatario">
+            </div>
+            <div class="field">
+              <label for="gen-juzgado">Juzgado de</label>
+              <input type="text" id="gen-juzgado" placeholder="Juzgado">
+            </div>
+            <div class="field">
+              <label for="gen-oficio">Oficio N°</label>
+              <input type="text" id="gen-oficio" placeholder="N° de oficio">
+            </div>
+            <div class="field">
+              <label for="gen-rol">Rol</label>
+              <input type="text" id="gen-rol" placeholder="N° de rol">
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-banner">
+          <span>B. Ubicación y Antecedentes del Ocupante</span>
+        </div>
+        <div class="form-card">
+          <div class="grid-3">
+            <div class="field">
+              <label for="gen-direccion">Dirección</label>
+              <input type="text" id="gen-direccion" placeholder="Calle y numeración">
+            </div>
+            <div class="field">
+              <label for="gen-esquina">Esquina</label>
+              <input type="text" id="gen-esquina" placeholder="Intersección más cercana">
+            </div>
+            <div class="field">
+              <label for="gen-poblacion">Población / Villa</label>
+              <input type="text" id="gen-poblacion" placeholder="Población o villa">
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top: 12px;">
+            <div class="field">
+              <label for="gen-block">Block N°</label>
+              <input type="text" id="gen-block" placeholder="N° de block">
+            </div>
+            <div class="field">
+              <label for="gen-casa-depto">Casa / Depto.</label>
+              <input type="text" id="gen-casa-depto" placeholder="N° casa o departamento">
+            </div>
+            <div class="field">
+              <label for="gen-comuna">Comuna</label>
+              <input type="text" id="gen-comuna" value="Rancagua">
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top: 12px;">
+            <div class="field">
+              <label for="gen-ocupado-por">Ocupado por</label>
+              <input type="text" id="gen-ocupado-por" placeholder="Nombre completo">
+            </div>
+            <div class="field">
+              <label for="gen-ci">C.I. N°</label>
+              <input type="text" id="gen-ci" placeholder="Ej: 12.345.678-9">
+            </div>
+            <div class="field">
+              <label for="gen-calidad-ocupante">Calidad de Ocupación</label>
+              <select id="gen-calidad-ocupante">
+                <option value="">Seleccionar...</option>
+                <option value="Propietario">Propietario</option>
+                <option value="Arrendatario">Arrendatario</option>
+                <option value="Allegado">Allegado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 12px; margin-bottom: 0;">
+            <div class="field">
+              <label for="gen-gf-adultos">Grupo Familiar — Adultos</label>
+              <input type="number" inputmode="numeric" id="gen-gf-adultos" min="0" value="0">
+            </div>
+            <div class="field">
+              <label for="gen-gf-niños">Grupo Familiar — Niños</label>
+              <input type="number" inputmode="numeric" id="gen-gf-niños" min="0" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-banner">
+          <span>C. Características del Lugar, Construcción y Ubicación</span>
+        </div>
+        <div class="form-card">
+          <div class="sub-card" style="margin-top: 0;">
+            <div class="sub-card-title">Características del Lugar</div>
+            <div class="check-grid">
+              <label class="check-pill"><input type="checkbox" name="gen-caract-lugar" value="Vivienda"> Vivienda</label>
+              <label class="check-pill"><input type="checkbox" name="gen-caract-lugar" value="Negocio"> Negocio</label>
+              <label class="check-pill"><input type="checkbox" name="gen-caract-lugar" value="Departamento"> Departamento</label>
+              <label class="check-pill"><input type="checkbox" name="gen-caract-lugar" value="Edificio Público"> Edif. Público</label>
+              <label class="check-pill"><input type="checkbox" name="gen-caract-lugar" value="Industria"> Industria</label>
+              <label class="check-pill"><input type="checkbox" name="gen-caract-lugar" value="Sitio Eriazo"> Sitio Eriazo</label>
+              <label class="check-pill"><input type="checkbox" name="gen-caract-lugar" value="Establecimiento Educacional"> Est. Educac.</label>
+              <label class="check-pill"><input type="checkbox" name="gen-caract-lugar" value="Vía Pública"> Vía Pública</label>
+            </div>
+            <div class="grid-3" style="margin-top: 12px;">
+              <div class="field">
+                <label for="gen-pisos">N° de Pisos</label>
+                <input type="text" inputmode="numeric" id="gen-pisos" placeholder="Ej: 1, 2">
+              </div>
+              <div class="field">
+                <label for="gen-veh-tipo">Vehículo (Tipo)</label>
+                <input type="text" id="gen-veh-tipo" placeholder="Si aplica: Automóvil, Camión...">
+              </div>
+              <div class="field">
+                <label for="gen-veh-marca-patente">Marca / Patente Vehículo</label>
+                <input type="text" id="gen-veh-marca-patente" placeholder="Marca y patente">
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-card-title">Tipo de Construcción</div>
+            <div class="check-grid">
+              <label class="check-pill"><input type="checkbox" name="gen-construccion" value="Hormigón"> Hormigón</label>
+              <label class="check-pill"><input type="checkbox" name="gen-construccion" value="Acero"> Acero</label>
+              <label class="check-pill"><input type="checkbox" name="gen-construccion" value="Albañilería (Ladrillo)"> Albañilería (Ladrillo)</label>
+              <label class="check-pill"><input type="checkbox" name="gen-construccion" value="Madera"> Madera</label>
+              <label class="check-pill"><input type="checkbox" name="gen-construccion" value="Adobe"> Adobe</label>
+              <label class="check-pill"><input type="checkbox" name="gen-construccion" value="Pre-fabricada"> Pre-fabricada</label>
+              <label class="check-pill"><input type="checkbox" name="gen-construccion" value="Mixta"> Mixta</label>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-card-title">Lugar de Ubicación del Foco / Evento</div>
+            <div class="check-grid">
+              <label class="check-pill"><input type="checkbox" name="gen-ubicacion-foco" value="Dormitorio"> Dormitorio</label>
+              <label class="check-pill"><input type="checkbox" name="gen-ubicacion-foco" value="Living"> Living</label>
+              <label class="check-pill"><input type="checkbox" name="gen-ubicacion-foco" value="Comedor"> Comedor</label>
+              <label class="check-pill"><input type="checkbox" name="gen-ubicacion-foco" value="Cocina"> Cocina</label>
+              <label class="check-pill"><input type="checkbox" name="gen-ubicacion-foco" value="Baño"> Baño</label>
+              <label class="check-pill"><input type="checkbox" name="gen-ubicacion-foco" value="Bodega"> Bodega</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-banner">
+          <span>D. Origen, Causa, Gas / Sustancias y Detalle de Daños</span>
+        </div>
+        <div class="form-card">
+          <div class="grid-2">
+            <div class="field">
+              <label for="gen-origen">Origen (Artefacto u objeto)</label>
+              <input type="text" id="gen-origen" placeholder="Artefacto u objeto donde se inició">
+            </div>
+            <div class="field">
+              <label for="gen-causa">Causa (Fenómeno o acto que originó el fuego)</label>
+              <input type="text" id="gen-causa" placeholder="Fenómeno o acto causal">
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-card-title">Antecedentes de Gas (si corresponde)</div>
+            <div class="grid-2" style="margin-bottom: 12px;">
+              <div>
+                <label>Contenedor / Red</label>
+                <div class="check-grid">
+                  <label class="check-pill"><input type="checkbox" name="gen-gas-contenedor" value="Cilindro"> Cilindro</label>
+                  <label class="check-pill"><input type="checkbox" name="gen-gas-contenedor" value="Estanque"> Estanque</label>
+                  <label class="check-pill"><input type="checkbox" name="gen-gas-contenedor" value="Cañería"> Cañería</label>
+                </div>
+              </div>
+              <div>
+                <label>Tipo de Gas</label>
+                <div class="check-grid">
+                  <label class="check-pill"><input type="checkbox" name="gen-gas-tipo" value="Natural"> Natural</label>
+                  <label class="check-pill"><input type="checkbox" name="gen-gas-tipo" value="Ciudad"> Ciudad</label>
+                  <label class="check-pill"><input type="checkbox" name="gen-gas-tipo" value="Licuado"> Licuado</label>
+                </div>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="gen-gas-capacidad">Capacidad (Kgs. / M3)</label>
+                <input type="text" id="gen-gas-capacidad" placeholder="Ej: 15 Kgs.">
+              </div>
+              <div class="field">
+                <label for="gen-gas-distribuidora">Cía. Distribuidora</label>
+                <input type="text" id="gen-gas-distribuidora" placeholder="Empresa distribuidora">
+              </div>
+              <div class="field">
+                <label for="gen-gas-fabricante">Fabricante Cilindro / Estanque</label>
+                <input type="text" id="gen-gas-fabricante" placeholder="Fabricante">
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-card-title">Detalle de Daños (%)</div>
+            <div class="grid-4">
+              <div class="field">
+                <label for="gen-dano-vivienda">% Vivienda</label>
+                <input type="text" id="gen-dano-vivienda" placeholder="Ej: 40%">
+              </div>
+              <div class="field">
+                <label for="gen-dano-enseres">% Enseres</label>
+                <input type="text" id="gen-dano-enseres" placeholder="Ej: 50%">
+              </div>
+              <div class="field">
+                <label for="gen-dano-vehiculo">% Vehículo</label>
+                <input type="text" id="gen-dano-vehiculo" placeholder="Ej: 0%">
+              </div>
+              <div class="field">
+                <label for="gen-dano-techo">% Techo</label>
+                <input type="text" id="gen-dano-techo" placeholder="Ej: 20%">
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-card-title">Existencia de Materiales Peligrosos (MatPel)</div>
+            <div class="check-grid" style="margin-bottom: 12px;">
+              <label class="check-pill"><input type="checkbox" name="gen-matpel" value="Explosivos"> Explosivos</label>
+              <label class="check-pill"><input type="checkbox" name="gen-matpel" value="Gases"> Gases</label>
+              <label class="check-pill"><input type="checkbox" name="gen-matpel" value="Líquidos"> Líquidos</label>
+              <label class="check-pill"><input type="checkbox" name="gen-matpel" value="Sólidos"> Sólidos</label>
+              <label class="check-pill"><input type="checkbox" name="gen-matpel" value="Veneno"> Veneno</label>
+              <label class="check-pill"><input type="checkbox" name="gen-matpel" value="Radioactivos"> Radioactivos</label>
+              <label class="check-pill"><input type="checkbox" name="gen-matpel" value="Varios"> Varios</label>
+              <label class="check-pill"><input type="checkbox" name="gen-matpel" value="Corrosivos"> Corrosivos</label>
+              <label class="check-pill"><input type="checkbox" name="gen-matpel" value="No Clasificados"> No Clasificados</label>
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="gen-matpel-productos">Nombre de el o los productos</label>
+                <input type="text" id="gen-matpel-productos" placeholder="Productos identificados">
+              </div>
+              <div class="field">
+                <label for="gen-matpel-cantidad">Cantidad</label>
+                <input type="text" id="gen-matpel-cantidad" placeholder="Cantidad aproximada">
+              </div>
+              <div class="field">
+                <label for="gen-matpel-obs">Observaciones MatPel</label>
+                <input type="text" id="gen-matpel-obs" placeholder="Observaciones específicas">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-banner">
+          <span>E. Instituciones Concurrentes y Oficiales a Cargo</span>
+        </div>
+        <div class="form-card">
+          <div class="grid-3">
+            <div class="field">
+              <label for="gen-apoyo-cuerpos">Apoyo a Otros Cuerpos (Procedencia)</label>
+              <input type="text" id="gen-apoyo-cuerpos" placeholder="Cuerpo de Bomberos">
+            </div>
+            <div class="field">
+              <label for="gen-apoyo-motivo">Motivo del Apoyo</label>
+              <input type="text" id="gen-apoyo-motivo" placeholder="Motivo">
+            </div>
+            <div class="field">
+              <label for="gen-ambulancia">Ambulancia (Procedencia / N° Móvil)</label>
+              <input type="text" id="gen-ambulancia" placeholder="SAMU / Mutual · Móvil">
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top: 12px;">
+            <div class="field">
+              <label for="gen-carabineros-cargo">Carabineros — A Cargo</label>
+              <input type="text" id="gen-carabineros-cargo" placeholder="Grado y nombre">
+            </div>
+            <div class="field">
+              <label for="gen-carabineros-patrulla">Carabineros — N° de Patrulla(s)</label>
+              <input type="text" id="gen-carabineros-patrulla" placeholder="N° móvil / patrulla">
+            </div>
+            <div class="field">
+              <label for="gen-of-emergencia">Oficina de Emergencia / Asistente Social</label>
+              <input type="text" id="gen-of-emergencia" placeholder="Nombre o dependencia">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label for="gen-otros-apoyos">Otros Apoyos (Especifique)</label>
+            <input type="text" id="gen-otros-apoyos" placeholder="Ej: CGE, Essbio, Seguridad Pública, CONAF...">
+          </div>
+
+          <div class="grid-2" style="margin-top: 12px; margin-bottom: 0;">
+            <div class="sub-card" style="margin-top: 0;">
+              <div class="sub-card-title">Oficial o Voluntario a Cargo del Acto</div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="gen-cargo-acto-nombre">Nombre</label>
+                  <input type="text" id="gen-cargo-acto-nombre" placeholder="Nombre completo">
+                </div>
+                <div class="field">
+                  <label for="gen-cargo-acto-grado">Grado</label>
+                  <input type="text" id="gen-cargo-acto-grado" placeholder="Ej: Comandante, Capitán...">
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-card" style="margin-top: 0;">
+              <div class="sub-card-title">Voluntario a Cargo de la Compañía</div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="gen-cargo-cia-nombre">Nombre</label>
+                  <input type="text" id="gen-cargo-cia-nombre" placeholder="Nombre completo">
+                </div>
+                <div class="field">
+                  <label for="gen-cargo-cia-grado">Grado</label>
+                  <input type="text" id="gen-cargo-cia-grado" placeholder="Ej: Capitán, Teniente 1°...">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-banner sec-alerta">
+          <span>F. Lesionados / Fallecidos y Otras Propiedades Afectadas</span>
+        </div>
+        <div class="form-card">
+          <div class="field">
+            <label for="gen-lesionados">Lesionados y/o Muertos (Civiles o Bomberos)</label>
+            <textarea id="gen-lesionados" style="min-height: 82px;" placeholder="Detalle de personas lesionadas o fallecidas (nombre, edad, lesiones, derivación) o indicar 'Sin lesionados ni fallecidos'."></textarea>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <label>Otras Propiedades Afectadas</label>
+            <button type="button" id="btn-add-propiedad" class="btn-add">+ Agregar propiedad afectada</button>
+          </div>
+          <div id="contenedor-propiedades" style="margin-top: 12px;"></div>
+        </div>
+
+        <div class="sec-banner">
+          <span>G. Compañías Concurrentes, Investigación, Seguros y Constancias</span>
+        </div>
+        <div class="form-card">
+          <div class="grid-2">
+            <div class="field">
+              <label for="gen-cias-concurrentes">Compañías Concurrentes y N° de Voluntarios</label>
+              <textarea id="gen-cias-concurrentes" style="min-height: 84px;" placeholder="Ej: 1ª Cía (14 vol.), 3ª Cía (9 vol.), 5ª Cía (11 vol.)"></textarea>
+            </div>
+            <div>
+              <label>Material de Apoyo a la Investigación</label>
+              <div class="check-grid" style="margin-bottom: 12px;">
+                <label class="check-pill"><input type="checkbox" name="gen-apoyo-inv" value="Fotos"> Fotos</label>
+                <label class="check-pill"><input type="checkbox" name="gen-apoyo-inv" value="Videos"> Videos</label>
+                <label class="check-pill"><input type="checkbox" name="gen-apoyo-inv" value="Muestras"> Muestras</label>
+                <label class="check-pill"><input type="checkbox" name="gen-apoyo-inv" value="Otros"> Otros</label>
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="gen-est-grado">Tomó Estadística — Grado</label>
+                  <input type="text" id="gen-est-grado" placeholder="Grado">
+                </div>
+                <div class="field">
+                  <label for="gen-est-nombre">Nombre</label>
+                  <input type="text" id="gen-est-nombre" placeholder="Nombre">
+                </div>
+                <div class="field">
+                  <label for="gen-est-cia">Compañía</label>
+                  <input type="text" id="gen-est-cia" placeholder="Cía.">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-card-title">Seguros Comprometidos</div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="gen-seguro-tiene">¿Posee Seguro?</label>
+                <select id="gen-seguro-tiene">
+                  <option value="No">No</option>
+                  <option value="Sí">Sí</option>
+                  <option value="Se desconoce">Se desconoce</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="gen-seguro-cia">Compañía Aseguradora</label>
+                <input type="text" id="gen-seguro-cia" placeholder="Nombre aseguradora">
+              </div>
+              <div class="field">
+                <label for="gen-seguro-especies">Especies Aseguradas</label>
+                <input type="text" id="gen-seguro-especies" placeholder="Inmueble, contenido, vehículo...">
+              </div>
+            </div>
+          </div>
+
+          <label class="switch-row" for="chk-constancia-lesionado">
+            <input type="checkbox" id="chk-constancia-lesionado">
+            <span>Registrar Constancia de Voluntario(s) Lesionado(s)</span>
+          </label>
+
+          <div id="bloque-constancia" class="sub-card d-none">
+            <div class="sub-card-title">Constancia Voluntario(s) Lesionado(s)</div>
+            <div class="grid-4">
+              <div class="field">
+                <label for="gen-const-nombre">Nombre Voluntario</label>
+                <input type="text" id="gen-const-nombre" placeholder="Nombre">
+              </div>
+              <div class="field">
+                <label for="gen-const-cia">Cía.</label>
+                <input type="text" id="gen-const-cia" value="1ª">
+              </div>
+              <div class="field">
+                <label for="gen-const-registro">N° Registro</label>
+                <input type="text" id="gen-const-registro" placeholder="N° Registro">
+              </div>
+              <div class="field">
+                <label for="gen-const-comisaria">Comisaría</label>
+                <input type="text" id="gen-const-comisaria" placeholder="Comisaría">
+              </div>
+            </div>
+            <div class="grid-4" style="margin-top: 12px;">
+              <div class="field">
+                <label for="gen-const-libro">Libro N°</label>
+                <input type="text" id="gen-const-libro" placeholder="Libro">
+              </div>
+              <div class="field">
+                <label for="gen-const-hoja">Hoja N°</label>
+                <input type="text" id="gen-const-hoja" placeholder="Hoja">
+              </div>
+              <div class="field">
+                <label for="gen-const-parrafo">Párrafo</label>
+                <input type="text" id="gen-const-parrafo" placeholder="Párrafo">
+              </div>
+              <div class="field">
+                <label for="gen-const-fecha">Fecha Constancia</label>
+                <input type="date" id="gen-const-fecha">
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top: 12px;">
+              <div class="field">
+                <label for="gen-const-dejada-por">Constancia Dejada Por</label>
+                <input type="text" id="gen-const-dejada-por" placeholder="Nombre">
+              </div>
+              <div class="field">
+                <label for="gen-const-cargo">Cargo</label>
+                <input type="text" id="gen-const-cargo" placeholder="Cargo">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-banner">
+          <span>H. Personal Asistente al Acto</span>
+          <span id="cnt-asistentes" class="sec-count">0 seleccionados</span>
+        </div>
+        <div class="buscador-wrap">
+          <input type="text" id="buscar-asistente" placeholder="Buscar por apellido, nombre o N°..." autocomplete="off">
+          <div id="sug-asistente" class="sugerencias"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 58px;">N°</th>
+                <th>Nombre</th>
+                <th class="text-center" style="width: 72px;">Calidad</th>
+                <th class="text-center" style="width: 64px;">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-asistentes">
+              <tr><td colspan="4" class="text-center">Sin voluntarios registrados en el acto.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <label class="switch-row" for="chk-en-cuartel">
+          <input type="checkbox" id="chk-en-cuartel">
+          <span>Registrar Personal en Cuartel</span>
+        </label>
+
+        <div id="bloque-cuartel" class="d-none">
+          <div class="sec-banner" style="margin-top: 10px;">
+            <span>Personal en Cuartel</span>
+            <span id="cnt-cuartel" class="sec-count">0 seleccionados</span>
+          </div>
+          <div class="buscador-wrap">
+            <input type="text" id="buscar-cuartel" placeholder="Buscar voluntario en cuartel por nombre o N°..." autocomplete="off">
+            <div id="sug-cuartel" class="sugerencias"></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 58px;">N°</th>
+                  <th>Nombre</th>
+                  <th class="text-center" style="width: 72px;">Calidad</th>
+                  <th class="text-center" style="width: 64px;">Quitar</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-cuartel">
+                <tr><td colspan="4" class="text-center">Sin personal registrado en cuartel.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-banner">
+          <span>I. Resumen del Acto</span>
+        </div>
+        <div class="form-card">
+          <div class="field" style="margin-bottom: 0;">
+            <label for="gen-obs">Relato / Resumen Operacional del Servicio</label>
+            <textarea id="gen-obs" placeholder="Describa el desarrollo del acto, labor efectuada por la Compañía y novedades relevantes..."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-enviar-general" class="btn-enviar">Enviar Parte de Servicio</button>
+        <div id="alerta-general" class="alerta"></div>
+      </form>
+    </section>
+
+    <!-- 2. PARTE DE RESCATE VEHICULAR -->
+    <section id="panel-vehicular" class="panel">
+      <div class="panel-bar">
+        <div>
+          <h2>02 · Parte de Rescate Vehicular</h2>
+          <small>Informe de Servicio Rescate Vehicular — Primera Compañía "Bomba O'Higgins"</small>
+        </div>
+        <div class="panel-bar-actions">
+          <button type="button" class="btn-sec btn-volver">← Inicio</button>
+          <button type="button" class="btn-sec btn-sec-danger" id="btn-limpiar-vehicular">Limpiar borrador</button>
+        </div>
+      </div>
+
+      <form id="form-vehicular">
+        <div class="sec-banner">
+          <span>A. Datos de la Emergencia y Tipo de Accidente</span>
+        </div>
+        <div class="form-card">
+          <div class="grid-3">
+            <div class="field">
+              <label for="veh-fecha">Fecha</label>
+              <input type="date" id="veh-fecha" required>
+            </div>
+            <div class="field">
+              <label for="veh-hora">Hora (Hrs.)</label>
+              <input type="time" id="veh-hora" required>
+            </div>
+            <div class="field">
+              <label for="veh-guardia">Guardia Nocturna</label>
+              <input type="text" id="veh-guardia" placeholder="Ej: Sí / No / Turno">
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top: 12px;">
+            <div class="field">
+              <label for="veh-comuna">Comuna</label>
+              <input type="text" id="veh-comuna" value="Rancagua">
+            </div>
+            <div class="field">
+              <label for="veh-direccion">Dirección</label>
+              <input type="text" id="veh-direccion" placeholder="Calle o ruta">
+            </div>
+            <div class="field">
+              <label for="veh-esquina">Esquina / Referencia</label>
+              <input type="text" id="veh-esquina" placeholder="Intersección o kilómetro">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label>Material Mayor de Compañía</label>
+            <div class="check-grid">
+              <label class="check-pill"><input type="checkbox" name="veh-mm-cia" value="B1"> B1</label>
+              <label class="check-pill"><input type="checkbox" name="veh-mm-cia" value="BH1"> BH1</label>
+              <label class="check-pill"><input type="checkbox" name="veh-mm-cia" value="H1"> H1</label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px; margin-bottom: 0;">
+            <label>Tipo de Accidente</label>
+            <div class="check-grid">
+              <label class="check-pill"><input type="checkbox" name="veh-tipo-accidente" value="Colisión"> Colisión</label>
+              <label class="check-pill"><input type="checkbox" name="veh-tipo-accidente" value="Choque"> Choque</label>
+              <label class="check-pill"><input type="checkbox" name="veh-tipo-accidente" value="Volcamiento"> Volcamiento</label>
+              <label class="check-pill"><input type="checkbox" name="veh-tipo-accidente" value="Atropello"> Atropello</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-banner">
+          <span>B. Vehículos y Conductores Involucrados</span>
+          <span id="cnt-vehiculos" class="sec-count">1 vehículo</span>
+        </div>
+        <div style="margin-bottom: 12px;">
+          <button type="button" id="btn-add-vehiculo" class="btn-add">+ Agregar otro vehículo involucrado</button>
+        </div>
+        <div id="contenedor-vehiculos"></div>
+
+        <div class="sec-banner">
+          <span>C. Material Menor Usado</span>
+        </div>
+        <div class="form-card">
+          <div class="grid-4">
+            <div class="field">
+              <label for="veh-mm-collares">N° Collares Cervicales</label>
+              <input type="number" inputmode="numeric" id="veh-mm-collares" min="0" value="0">
+            </div>
+            <div class="field">
+              <label for="veh-mm-tablas">N° Tablas Espinales</label>
+              <input type="number" inputmode="numeric" id="veh-mm-tablas" min="0" value="0">
+            </div>
+            <div class="field">
+              <label for="veh-mm-chalecos">N° Chaleco de Extricación</label>
+              <input type="number" inputmode="numeric" id="veh-mm-chalecos" min="0" value="0">
+            </div>
+            <div class="field">
+              <label for="veh-mm-pulpos">N° Pulpos / Inmovilizadores</label>
+              <input type="number" inputmode="numeric" id="veh-mm-pulpos" min="0" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-banner">
+          <span>D. Oficiales a Cargo, Material Mayor Concurrente y Otras Instituciones</span>
+        </div>
+        <div class="form-card">
+          <div class="grid-2">
+            <div class="sub-card" style="margin-top: 0;">
+              <div class="sub-card-title">Oficial a Cargo de la Compañía</div>
+              <div class="check-grid" style="margin-bottom: 10px;">
+                <label class="check-pill"><input type="checkbox" name="veh-oficial-cia" value="Capitán"> Capitán</label>
+                <label class="check-pill"><input type="checkbox" name="veh-oficial-cia" value="Teniente 1°"> Teniente 1°</label>
+                <label class="check-pill"><input type="checkbox" name="veh-oficial-cia" value="Teniente 2°"> Teniente 2°</label>
+                <label class="check-pill"><input type="checkbox" name="veh-oficial-cia" value="Teniente 3°"> Teniente 3°</label>
+              </div>
+              <div class="field" style="margin-bottom: 0;">
+                <label for="veh-oficial-cia-nombre">Nombre Oficial / Voluntario a Cargo Cía.</label>
+                <input type="text" id="veh-oficial-cia-nombre" placeholder="Nombre completo">
+              </div>
+            </div>
+
+            <div class="sub-card" style="margin-top: 0;">
+              <div class="sub-card-title">Oficial a Cargo del Cuerpo</div>
+              <div class="check-grid" style="margin-bottom: 10px;">
+                <label class="check-pill"><input type="checkbox" name="veh-oficial-cuerpo" value="Comandante"> Comandante</label>
+                <label class="check-pill"><input type="checkbox" name="veh-oficial-cuerpo" value="2° Comandante"> 2° Comandante</label>
+                <label class="check-pill"><input type="checkbox" name="veh-oficial-cuerpo" value="3° Comandante"> 3° Comandante</label>
+              </div>
+              <div class="field" style="margin-bottom: 0;">
+                <label for="veh-oficial-cuerpo-nombre">Nombre Oficial del Cuerpo</label>
+                <input type="text" id="veh-oficial-cuerpo-nombre" placeholder="Nombre completo">
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-card-title">Material Mayor Concurrente</div>
+            <div class="check-grid" style="margin-bottom: 12px;">
+              <label class="check-pill"><input type="checkbox" name="veh-mm-conc" value="B-1"> B-1</label>
+              <label class="check-pill"><input type="checkbox" name="veh-mm-conc" value="H-1"> H-1</label>
+              <label class="check-pill"><input type="checkbox" name="veh-mm-conc" value="RH-3"> RH-3</label>
+              <label class="check-pill"><input type="checkbox" name="veh-mm-conc" value="RX-4"> RX-4</label>
+              <label class="check-pill"><input type="checkbox" name="veh-mm-conc" value="RX-5"> RX-5</label>
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label for="veh-mm-otro">Otro Material Mayor</label>
+              <input type="text" id="veh-mm-otro" placeholder="Indicar otras unidades concurrentes">
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-card-title">Otras Instituciones en el Lugar</div>
+            <div class="grid-2" style="margin-bottom: 12px;">
+              <div class="field">
+                <label for="veh-amb-procedencia">Ambulancia — Procedencia</label>
+                <input type="text" id="veh-amb-procedencia" placeholder="SAMU / Mutual / Hospital">
+              </div>
+              <div class="field">
+                <label for="veh-amb-patente">Ambulancia — Patente / Móvil</label>
+                <input type="text" id="veh-amb-patente" placeholder="Patente o N° móvil">
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="veh-carab-cargo">Carabineros — A Cargo</label>
+                <input type="text" id="veh-carab-cargo" placeholder="Grado y nombre">
+              </div>
+              <div class="field">
+                <label for="veh-carab-patente">Carabineros — Patente / Móvil</label>
+                <input type="text" id="veh-carab-patente" placeholder="Patente o N° patrulla">
+              </div>
+              <div class="field">
+                <label for="veh-otras-inst">Otro Organismo</label>
+                <input type="text" id="veh-otras-inst" placeholder="Seguridad Municipal, Autopista, etc.">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-banner">
+          <span>E. Voluntarios Asistentes al Rescate</span>
+          <span id="cnt-rescate" class="sec-count">0 seleccionados</span>
+        </div>
+        <div class="buscador-wrap">
+          <input type="text" id="buscar-rescate" placeholder="Buscar por apellido, nombre o N°..." autocomplete="off">
+          <div id="sug-rescate" class="sugerencias"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 58px;">N°</th>
+                <th>Nombre</th>
+                <th class="text-center" style="width: 72px;">Calidad</th>
+                <th class="text-center" style="width: 64px;">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-rescate">
+              <tr><td colspan="4" class="text-center">Sin voluntarios registrados en el rescate.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sec-banner">
+          <span>F. Observaciones Generales del Rescate</span>
+        </div>
+        <div class="form-card">
+          <div class="field" style="margin-bottom: 0;">
+            <label for="veh-obs">Detalle del Procedimiento</label>
+            <textarea id="veh-obs" placeholder="Maniobras de extricación, estabilización, inmovilización y novedades del servicio..."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-enviar-vehicular" class="btn-enviar">Enviar Parte de Rescate</button>
+        <div id="alerta-vehicular" class="alerta"></div>
+      </form>
+    </section>
+
+    <!-- 3. PARTE DE ASISTENCIA -->
+    <section id="panel-asistencia" class="panel">
+      <div class="panel-bar">
+        <div>
+          <h2>03 · Parte de Asistencia</h2>
+          <small>Control de Asistencia de Compañía</small>
+        </div>
+        <div class="panel-bar-actions">
+          <button type="button" class="btn-sec btn-volver">← Inicio</button>
+        </div>
+      </div>
+
+      <form id="form-asistencia">
+        <div class="sec-banner">
+          <span>Antecedentes de la Citación</span>
+        </div>
+        <div class="form-card">
+          <div class="grid-3">
+            <div class="field">
+              <label for="ast-tipo">Tipo de Citación / Actividad</label>
+              <input type="text" id="ast-tipo" placeholder="Ej: Citación Ordinaria, Ejercicio">
+            </div>
+            <div class="field">
+              <label for="ast-fecha">Fecha</label>
+              <input type="date" id="ast-fecha" required>
+            </div>
+            <div class="field">
+              <label for="ast-hora">Hora de Inicio</label>
+              <input type="time" id="ast-hora" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-banner">
+          <span>Nómina de Compañía (Toca una fila para marcar)</span>
+        </div>
+        <div class="asistencia-bar" id="asistencia-buscador-box">
+          <input type="text" id="filtro-asistencia" placeholder="Filtrar nómina por nombre o N°...">
+          <div class="asistencia-acciones">
+            <span id="contador-asistencia" class="contador-pill">0 / 76 Presentes</span>
+            <button type="button" id="btn-limpiar-asistencia" class="btn-sec">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center" style="width: 54px;">N°</th>
+                <th>Nombre</th>
+                <th class="text-center" style="width: 68px;">Calidad</th>
+                <th class="text-center" style="width: 78px;">Presente</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-asistencia-completa"></tbody>
+          </table>
+        </div>
+
+        <div class="sec-banner">
+          <span>Observaciones</span>
+        </div>
+        <div class="form-card">
+          <div class="field" style="margin-bottom: 0;">
+            <label for="ast-obs">Novedades de la Jornada</label>
+            <textarea id="ast-obs" placeholder="Novedades de la asistencia..."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-enviar-asistencia" class="btn-enviar">Enviar Parte de Asistencia</button>
+        <div id="alerta-asistencia" class="alerta"></div>
+      </form>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    const DRAFT_KEY_GENERAL = "bomba_ohiggins_draft_general_v2";
+    const DRAFT_KEY_VEHICULAR = "bomba_ohiggins_draft_vehicular_v2";
+    const DRAFT_KEY_ASISTENCIA = "bomba_ohiggins_draft_asistencia_v2";
+
+    let voluntarios = [];
+    let listaAsistentes = [];
+    let listaCuartel = [];
+    let listaRescate = [];
+    let presentesMap = {};
+    let contadorVehiculos = 0;
+    let contadorPropiedades = 0;
+
+    function normalizar(txt) {
+      return (txt || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function obtenerChecks(nombreGrupo) {
+      return Array.from(document.querySelectorAll(`input[name="${nombreGrupo}"]:checked`))
+        .map(el => el.value);
+    }
+
+    function marcarChecks(nombreGrupo, valores) {
+      const set = new Set(Array.isArray(valores) ? valores : []);
+      document.querySelectorAll(`input[name="${nombreGrupo}"]`).forEach(el => {
+        el.checked = set.has(el.value);
+      });
+    }
+
+    /* ESTADO DE CONEXIÓN EN CELULAR */
+    const offlineBanner = document.getElementById("offline-banner");
+    function actualizarEstadoRed() {
+      offlineBanner.classList.toggle("visible", !navigator.onLine);
+    }
+    window.addEventListener("online", actualizarEstadoRed);
+    window.addEventListener("offline", actualizarEstadoRed);
+    actualizarEstadoRed();
+
+    /* NAVEGACIÓN ENTRE PANELES */
+    function mostrarPanel(idPanel) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById(idPanel);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-tab").forEach(t => {
+        t.classList.toggle("active", t.getAttribute("data-nav") === idPanel);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".choice-card").forEach(btn => {
+      btn.addEventListener("click", () => mostrarPanel(btn.getAttribute("data-target")));
+    });
+
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => mostrarPanel(btn.getAttribute("data-nav")));
+    });
+
+    document.querySelectorAll(".btn-volver").forEach(btn => {
+      btn.addEventListener("click", () => mostrarPanel("panel-inicio"));
+    });
+
+    /* AUTO-SCROLL SUAVE PARA BUSCADORES CON TECLADO VIRTUAL */
+    function habilitarScrollTeclado(elementoInput, contenedorScroll) {
+      elementoInput.addEventListener("focus", () => {
+        setTimeout(() => {
+          (contenedorScroll || elementoInput).scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 260);
+      });
+    }
+
+    habilitarScrollTeclado(
+      document.getElementById("filtro-asistencia"),
+      document.getElementById("asistencia-buscador-box")
+    );
+
+    /* SELECTORES DE VOLUNTARIOS */
+    function crearSelectorTabla(inputId, sugId, tbodyId, cntId, arr, vacioMsg, esSecundario, onCambio) {
+      const input = document.getElementById(inputId);
+      const sugBox = document.getElementById(sugId);
+      const tbody = document.getElementById(tbodyId);
+      const cntEl = cntId ? document.getElementById(cntId) : null;
+
+      habilitarScrollTeclado(input, input.closest(".buscador-wrap"));
+
+      function actualizarCnt() {
+        if (cntEl) cntEl.textContent = `${arr.length} ${arr.length === 1 ? "seleccionado" : "seleccionados"}`;
+      }
+
+      function render() {
+        actualizarCnt();
+        if (arr.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="text-center">${vacioMsg}</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = "";
+        arr.forEach((v, idx) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${v.num}</strong></td>
+            <td>${v.nombre}</td>
+            <td class="text-center">${v.tipo}</td>
+            <td class="text-center"><button type="button" class="btn-del" data-idx="${idx}" aria-label="Quitar">✕</button></td>
+          `;
+          tr.querySelector(".btn-del").addEventListener("click", () => {
+            arr.splice(idx, 1);
+            render();
+            if (onCambio) onCambio();
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      input.addEventListener("input", () => {
+        const q = normalizar(input.value);
+        sugBox.innerHTML = "";
+        if (!q) {
+          sugBox.style.display = "none";
+          return;
+        }
+        const matches = voluntarios.filter(v =>
+          normalizar(v.nombre).includes(q) || String(v.num) === q
+        );
+        if (matches.length === 0) {
+          sugBox.innerHTML = `<div class="sug-item">Sin coincidencias</div>`;
+        } else {
+          matches.slice(0, 12).forEach(v => {
+            const item = document.createElement("div");
+            item.className = "sug-item";
+            item.innerHTML = `<span class="badge ${esSecundario ? "badge-sec" : ""}">${v.num}</span><span>${v.nombre} <small>(${v.tipo})</small></span>`;
+            item.addEventListener("click", () => {
+              if (!arr.some(x => x.num === v.num)) {
+                arr.push(v);
+                render();
+                if (onCambio) onCambio();
+              }
+              input.value = "";
+              sugBox.style.display = "none";
+            });
+            sugBox.appendChild(item);
+          });
+        }
+        sugBox.style.display = "block";
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!input.contains(e.target) && !sugBox.contains(e.target)) {
+          sugBox.style.display = "none";
+        }
+      });
+
+      return {
+        render,
+        limpiar: () => {
+          arr.length = 0;
+          render();
+        }
+      };
+    }
+
+    const selectorAsistentes = crearSelectorTabla(
+      "buscar-asistente", "sug-asistente", "tabla-asistentes", "cnt-asistentes",
+      listaAsistentes, "Sin voluntarios registrados en el acto.", false, guardarBorradorGeneral
+    );
+    const selectorCuartel = crearSelectorTabla(
+      "buscar-cuartel", "sug-cuartel", "tabla-cuartel", "cnt-cuartel",
+      listaCuartel, "Sin personal registrado en cuartel.", true, guardarBorradorGeneral
+    );
+    const selectorRescate = crearSelectorTabla(
+      "buscar-rescate", "sug-rescate", "tabla-rescate", "cnt-rescate",
+      listaRescate, "Sin voluntarios registrados en el rescate.", false, guardarBorradorVehicular
+    );
+
+    /* SWITCHES EN PARTE DE SERVICIO */
+    const chkCuartel = document.getElementById("chk-en-cuartel");
+    const bloqueCuartel = document.getElementById("bloque-cuartel");
+    chkCuartel.addEventListener("change", () => {
+      bloqueCuartel.classList.toggle("d-none", !chkCuartel.checked);
+      guardarBorradorGeneral();
+    });
+
+    const chkConstancia = document.getElementById("chk-constancia-lesionado");
+    const bloqueConstancia = document.getElementById("bloque-constancia");
+    chkConstancia.addEventListener("change", () => {
+      bloqueConstancia.classList.toggle("d-none", !chkConstancia.checked);
+      guardarBorradorGeneral();
+    });
+
+    /* BLOQUES DINÁMICOS: OTRAS PROPIEDADES AFECTADAS */
+    const contPropiedades = document.getElementById("contenedor-propiedades");
+    function agregarPropiedadAfectada(datos) {
+      contadorPropiedades++;
+      const idx = contadorPropiedades;
+      const box = document.createElement("div");
+      box.className = "dinamico-box borde-verde propiedad-item";
+      box.innerHTML = `
+        <div class="dinamico-head">
+          <h4>Propiedad Afectada #${idx}</h4>
+          <button type="button" class="btn-del btn-quitar-prop">✕ Quitar</button>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Nombre del Jefe de Hogar</label>
+            <input type="text" class="prop-jefe" placeholder="Nombre completo">
+          </div>
+          <div class="field">
+            <label>C. Identidad</label>
+            <input type="text" class="prop-ci" placeholder="Ej: 12.345.678-9">
+          </div>
+          <div class="field">
+            <label>Calidad</label>
+            <select class="prop-calidad">
+              <option value="">Seleccionar...</option>
+              <option value="Propietario">Propietario</option>
+              <option value="Arrendatario">Arrendatario</option>
+              <option value="Allegado">Allegado</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-4" style="margin-top: 12px;">
+          <div class="field">
+            <label>Dirección</label>
+            <input type="text" class="prop-dir" placeholder="Dirección">
+          </div>
+          <div class="field">
+            <label>Grupo Familiar (Adultos / Menores)</label>
+            <input type="text" class="prop-gf" placeholder="Ej: 2 adultos, 1 menor">
+          </div>
+          <div class="field">
+            <label>Daños % Vivienda</label>
+            <input type="text" class="prop-dano-viv" placeholder="Ej: 15%">
+          </div>
+          <div class="field">
+            <label>Daños % Enseres</label>
+            <input type="text" class="prop-dano-ens" placeholder="Ej: 10%">
+          </div>
+        </div>
+      `;
+      if (datos) {
+        box.querySelector(".prop-jefe").value = datos.jefeHogar || "";
+        box.querySelector(".prop-ci").value = datos.ci || "";
+        box.querySelector(".prop-calidad").value = datos.calidad || "";
+        box.querySelector(".prop-dir").value = datos.direccion || "";
+        box.querySelector(".prop-gf").value = datos.grupoFamiliar || "";
+        box.querySelector(".prop-dano-viv").value = datos.danoVivienda || "";
+        box.querySelector(".prop-dano-ens").value = datos.danoEnseres || "";
+      }
+      box.querySelector(".btn-quitar-prop").addEventListener("click", () => {
+        box.remove();
+        guardarBorradorGeneral();
+      });
+      contPropiedades.appendChild(box);
+    }
+    document.getElementById("btn-add-propiedad").addEventListener("click", () => {
+      agregarPropiedadAfectada();
+      guardarBorradorGeneral();
+    });
+
+    /* BLOQUES DINÁMICOS: VEHÍCULOS Y CONDUCTORES (RESCATE) */
+    const contVehiculos = document.getElementById("contenedor-vehiculos");
+    const cntVehiculosBadge = document.getElementById("cnt-vehiculos");
+
+    function actualizarBadgeVehiculos() {
+      const total = contVehiculos.querySelectorAll(".vehiculo-item").length;
+      cntVehiculosBadge.textContent = `${total} ${total === 1 ? "vehículo" : "vehículos"}`;
+    }
+
+    function agregarVehiculoRescate(datos) {
+      contadorVehiculos++;
+      const idx = contadorVehiculos;
+      const box = document.createElement("div");
+      box.className = "dinamico-box vehiculo-item";
+      box.innerHTML = `
+        <div class="dinamico-head">
+          <h4>Vehículo y Conductor #${idx}</h4>
+          ${idx > 1 ? `<button type="button" class="btn-del btn-quitar-veh">✕ Quitar</button>` : ""}
+        </div>
+
+        <div class="grid-2">
+          <div class="sub-card" style="margin-top: 0;">
+            <div class="sub-card-title">Identificación del Conductor</div>
+            <div class="field">
+              <label>C.I. Conductor</label>
+              <input type="text" class="veh-cond-ci" placeholder="Ej: 12.345.678-9">
+            </div>
+            <div class="field">
+              <label>Nombre Conductor</label>
+              <input type="text" class="veh-cond-nombre" placeholder="Nombre completo">
+            </div>
+            <div class="field">
+              <label>Derivado a</label>
+              <select class="veh-derivado">
+                <option value="">No derivado / Seleccionar...</option>
+                <option value="Hospital Regional">Hospital Regional</option>
+                <option value="Hospital FUSAT">Hospital FUSAT</option>
+                <option value="Hospital del Trabajo">Hospital del Trabajo</option>
+                <option value="Mutual de Seguridad">Mutual de Seguridad</option>
+                <option value="Otro">Otro centro asistencial</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label>Otro Destino / Detalle Derivación</label>
+              <input type="text" class="veh-derivado-otro" placeholder="Especificar si marcó Otro">
+            </div>
+          </div>
+
+          <div class="sub-card" style="margin-top: 0;">
+            <div class="sub-card-title">Identificación del Vehículo</div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Patente</label>
+                <input type="text" class="veh-patente" placeholder="ABCD-12" autocapitalize="characters">
+              </div>
+              <div class="field">
+                <label>Marca</label>
+                <input type="text" class="veh-marca" placeholder="Marca">
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top: 12px;">
+              <div class="field">
+                <label>Modelo</label>
+                <input type="text" class="veh-modelo" placeholder="Modelo">
+              </div>
+              <div class="field">
+                <label>Color</label>
+                <input type="text" class="veh-color" placeholder="Color">
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top: 12px;">
+              <div class="field">
+                <label>Tipo de Vehículo</label>
+                <select class="veh-tipo">
+                  <option value="Particular">Particular</option>
+                  <option value="Transporte Público">Transporte Público</option>
+                  <option value="Vehículo de Emergencia">Veh. de Emergencia</option>
+                  <option value="Motocicleta">Motocicleta</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Daños del Vehículo</label>
+                <select class="veh-danos">
+                  <option value="Leves">Leves</option>
+                  <option value="Medianos">Medianos</option>
+                  <option value="Graves">Graves</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-title">N° Ocupantes y Fallecidos del Vehículo</div>
+          <div class="grid-4">
+            <div class="field">
+              <label>Adultos</label>
+              <input type="number" inputmode="numeric" class="veh-oc-adultos" min="0" value="0">
+            </div>
+            <div class="field">
+              <label>Menores</label>
+              <input type="number" inputmode="numeric" class="veh-oc-menores" min="0" value="0">
+            </div>
+            <div class="field">
+              <label>Lactantes</label>
+              <input type="number" inputmode="numeric" class="veh-oc-lactantes" min="0" value="0">
+            </div>
+            <div class="field">
+              <label>N° Fallecidos</label>
+              <input type="number" inputmode="numeric" class="veh-oc-fallecidos" min="0" value="0">
+            </div>
+          </div>
+          <div class="field" style="margin-top: 12px; margin-bottom: 0;">
+            <label>Observaciones del Vehículo / Ocupantes</label>
+            <input type="text" class="veh-item-obs" placeholder="Lesiones de ocupantes, atrapamiento, observaciones...">
+          </div>
+        </div>
+      `;
+
+      if (datos) {
+        box.querySelector(".veh-cond-ci").value = datos.conductorCi || "";
+        box.querySelector(".veh-cond-nombre").value = datos.conductorNombre || "";
+        box.querySelector(".veh-derivado").value = datos.derivadoA || "";
+        box.querySelector(".veh-derivado-otro").value = datos.derivadoOtro || "";
+        box.querySelector(".veh-patente").value = datos.patente || "";
+        box.querySelector(".veh-marca").value = datos.marca || "";
+        box.querySelector(".veh-modelo").value = datos.modelo || "";
+        box.querySelector(".veh-color").value = datos.color || "";
+        box.querySelector(".veh-tipo").value = datos.tipoVehiculo || "Particular";
+        box.querySelector(".veh-danos").value = datos.danos || "Leves";
+        box.querySelector(".veh-oc-adultos").value = datos.adultos || "0";
+        box.querySelector(".veh-oc-menores").value = datos.menores || "0";
+        box.querySelector(".veh-oc-lactantes").value = datos.lactantes || "0";
+        box.querySelector(".veh-oc-fallecidos").value = datos.fallecidos || "0";
+        box.querySelector(".veh-item-obs").value = datos.observaciones || "";
+      }
+
+      const btnQuitar = box.querySelector(".btn-quitar-veh");
+      if (btnQuitar) {
+        btnQuitar.addEventListener("click", () => {
+          box.remove();
+          actualizarBadgeVehiculos();
+          guardarBorradorVehicular();
+        });
+      }
+
+      contVehiculos.appendChild(box);
+      actualizarBadgeVehiculos();
+    }
+
+    document.getElementById("btn-add-vehiculo").addEventListener("click", () => {
+      agregarVehiculoRescate();
+      guardarBorradorVehicular();
+    });
+
+    /* CONSTRUCCIÓN DE PAYLOADS */
+    function construirPayloadGeneral() {
+      const otrasPropiedades = Array.from(contPropiedades.querySelectorAll(".propiedad-item")).map(el => ({
+        jefeHogar: el.querySelector(".prop-jefe")?.value || "",
+        ci: el.querySelector(".prop-ci")?.value || "",
+        calidad: el.querySelector(".prop-calidad")?.value || "",
+        direccion: el.querySelector(".prop-dir")?.value || "",
+        grupoFamiliar: el.querySelector(".prop-gf")?.value || "",
+        danoVivienda: el.querySelector(".prop-dano-viv")?.value || "",
+        danoEnseres: el.querySelector(".prop-dano-ens")?.value || ""
+      }));
+
+      return {
+        modulo: "general",
+        servicio: document.getElementById("gen-servicio").value,
+        fecha: document.getElementById("gen-fecha").value,
+        hora: document.getElementById("gen-hora").value,
+        sector: document.getElementById("gen-sector").value,
+        materialMayorCia: obtenerChecks("gen-mm-cia"),
+        enviadoAl: document.getElementById("gen-enviado-al").value,
+        juzgado: document.getElementById("gen-juzgado").value,
+        oficio: document.getElementById("gen-oficio").value,
+        rol: document.getElementById("gen-rol").value,
+
+        direccion: document.getElementById("gen-direccion").value,
+        esquina: document.getElementById("gen-esquina").value,
+        poblacion: document.getElementById("gen-poblacion").value,
+        block: document.getElementById("gen-block").value,
+        casaDepto: document.getElementById("gen-casa-depto").value,
+        comuna: document.getElementById("gen-comuna").value,
+        ocupadoPor: document.getElementById("gen-ocupado-por").value,
+        ci: document.getElementById("gen-ci").value,
+        calidadOcupante: document.getElementById("gen-calidad-ocupante").value,
+        gfAdultos: document.getElementById("gen-gf-adultos").value,
+        gfNinos: document.getElementById("gen-gf-niños").value,
+
+        caracteristicasLugar: obtenerChecks("gen-caract-lugar"),
+        pisos: document.getElementById("gen-pisos").value,
+        vehiculoTipo: document.getElementById("gen-veh-tipo").value,
+        vehiculoMarcaPatente: document.getElementById("gen-veh-marca-patente").value,
+        tipoConstruccion: obtenerChecks("gen-construccion"),
+        lugarUbicacionFoco: obtenerChecks("gen-ubicacion-foco"),
+
+        origen: document.getElementById("gen-origen").value,
+        causa: document.getElementById("gen-causa").value,
+        gasContenedor: obtenerChecks("gen-gas-contenedor"),
+        gasTipo: obtenerChecks("gen-gas-tipo"),
+        gasCapacidad: document.getElementById("gen-gas-capacidad").value,
+        gasDistribuidora: document.getElementById("gen-gas-distribuidora").value,
+        gasFabricante: document.getElementById("gen-gas-fabricante").value,
+
+        danoVivienda: document.getElementById("gen-dano-vivienda").value,
+        danoEnseres: document.getElementById("gen-dano-enseres").value,
+        danoVehiculo: document.getElementById("gen-dano-vehiculo").value,
+        danoTecho: document.getElementById("gen-dano-techo").value,
+
+        matpelTipos: obtenerChecks("gen-matpel"),
+        matpelProductos: document.getElementById("gen-matpel-productos").value,
+        matpelCantidad: document.getElementById("gen-matpel-cantidad").value,
+        matpelObs: document.getElementById("gen-matpel-obs").value,
+
+        apoyoCuerpos: document.getElementById("gen-apoyo-cuerpos").value,
+        apoyoMotivo: document.getElementById("gen-apoyo-motivo").value,
+        ambulancia: document.getElementById("gen-ambulancia").value,
+        carabinerosCargo: document.getElementById("gen-carabineros-cargo").value,
+        carabinerosPatrulla: document.getElementById("gen-carabineros-patrulla").value,
+        oficinaEmergencia: document.getElementById("gen-of-emergencia").value,
+        otrosApoyos: document.getElementById("gen-otros-apoyos").value,
+
+        oficialCargoActoNombre: document.getElementById("gen-cargo-acto-nombre").value,
+        oficialCargoActoGrado: document.getElementById("gen-cargo-acto-grado").value,
+        voluntarioCargoCiaNombre: document.getElementById("gen-cargo-cia-nombre").value,
+        voluntarioCargoCiaGrado: document.getElementById("gen-cargo-cia-grado").value,
+
+        lesionadosFallecidos: document.getElementById("gen-lesionados").value,
+        otrasPropiedades: otrasPropiedades,
+
+        companiasConcurrentes: document.getElementById("gen-cias-concurrentes").value,
+        apoyoInvestigacion: obtenerChecks("gen-apoyo-inv"),
+        estadisticaGrado: document.getElementById("gen-est-grado").value,
+        estadisticaNombre: document.getElementById("gen-est-nombre").value,
+        estadisticaCia: document.getElementById("gen-est-cia").value,
+
+        seguroTiene: document.getElementById("gen-seguro-tiene").value,
+        seguroCia: document.getElementById("gen-seguro-cia").value,
+        seguroEspecies: document.getElementById("gen-seguro-especies").value,
+
+        constanciaActiva: chkConstancia.checked,
+        constancia: {
+          nombre: document.getElementById("gen-const-nombre").value,
+          cia: document.getElementById("gen-const-cia").value,
+          registro: document.getElementById("gen-const-registro").value,
+          comisaria: document.getElementById("gen-const-comisaria").value,
+          libro: document.getElementById("gen-const-libro").value,
+          hoja: document.getElementById("gen-const-hoja").value,
+          parrafo: document.getElementById("gen-const-parrafo").value,
+          fecha: document.getElementById("gen-const-fecha").value,
+          dejadaPor: document.getElementById("gen-const-dejada-por").value,
+          cargo: document.getElementById("gen-const-cargo").value
+        },
+
+        asistentes: listaAsistentes.slice(),
+        enCuartelActivo: chkCuartel.checked,
+        cuartel: chkCuartel.checked ? listaCuartel.slice() : [],
+        observaciones: document.getElementById("gen-obs").value
+      };
+    }
+
+    function construirPayloadVehicular() {
+      const vehiculos = Array.from(contVehiculos.querySelectorAll(".vehiculo-item")).map(el => ({
+        conductorCi: el.querySelector(".veh-cond-ci")?.value || "",
+        conductorNombre: el.querySelector(".veh-cond-nombre")?.value || "",
+        derivadoA: el.querySelector(".veh-derivado")?.value || "",
+        derivadoOtro: el.querySelector(".veh-derivado-otro")?.value || "",
+        patente: el.querySelector(".veh-patente")?.value || "",
+        marca: el.querySelector(".veh-marca")?.value || "",
+        modelo: el.querySelector(".veh-modelo")?.value || "",
+        color: el.querySelector(".veh-color")?.value || "",
+        tipoVehiculo: el.querySelector(".veh-tipo")?.value || "",
+        danos: el.querySelector(".veh-danos")?.value || "",
+        adultos: el.querySelector(".veh-oc-adultos")?.value || "0",
+        menores: el.querySelector(".veh-oc-menores")?.value || "0",
+        lactantes: el.querySelector(".veh-oc-lactantes")?.value || "0",
+        fallecidos: el.querySelector(".veh-oc-fallecidos")?.value || "0",
+        observaciones: el.querySelector(".veh-item-obs")?.value || ""
+      }));
+
+      return {
+        modulo: "vehicular",
+        fecha: document.getElementById("veh-fecha").value,
+        hora: document.getElementById("veh-hora").value,
+        guardiaNocturna: document.getElementById("veh-guardia").value,
+        comuna: document.getElementById("veh-comuna").value,
+        direccion: document.getElementById("veh-direccion").value,
+        esquina: document.getElementById("veh-esquina").value,
+        materialMayorCia: obtenerChecks("veh-mm-cia"),
+        tipoAccidente: obtenerChecks("veh-tipo-accidente"),
+        vehiculos: vehiculos,
+
+        collares: document.getElementById("veh-mm-collares").value,
+        tablasEspinales: document.getElementById("veh-mm-tablas").value,
+        chalecoExtricacion: document.getElementById("veh-mm-chalecos").value,
+        pulpos: document.getElementById("veh-mm-pulpos").value,
+
+        oficialCiaGrados: obtenerChecks("veh-oficial-cia"),
+        oficialCiaNombre: document.getElementById("veh-oficial-cia-nombre").value,
+        oficialCuerpoGrados: obtenerChecks("veh-oficial-cuerpo"),
+        oficialCuerpoNombre: document.getElementById("veh-oficial-cuerpo-nombre").value,
+
+        materialMayorConcurrente: obtenerChecks("veh-mm-conc"),
+        materialMayorOtro: document.getElementById("veh-mm-otro").value,
+
+        ambulanciaProcedencia: document.getElementById("veh-amb-procedencia").value,
+        ambulanciaPatente: document.getElementById("veh-amb-patente").value,
+        carabinerosCargo: document.getElementById("veh-carab-cargo").value,
+        carabinerosPatente: document.getElementById("veh-carab-patente").value,
+        otrasInstituciones: document.getElementById("veh-otras-inst").value,
+
+        asistentes: listaRescate.slice(),
+        observaciones: document.getElementById("veh-obs").value
+      };
+    }
+
+    /* AUTOGUARDADO DE BORRADOR EN LOCALSTORAGE */
+    function guardarBorradorGeneral() {
+      try {
+        localStorage.setItem(DRAFT_KEY_GENERAL, JSON.stringify(construirPayloadGeneral()));
+      } catch (e) {}
+    }
+
+    function guardarBorradorVehicular() {
+      try {
+        localStorage.setItem(DRAFT_KEY_VEHICULAR, JSON.stringify(construirPayloadVehicular()));
+      } catch (e) {}
+    }
+
+    function guardarBorradorAsistencia() {
+      try {
+        localStorage.setItem(DRAFT_KEY_ASISTENCIA, JSON.stringify({
+          tipoCitacion: document.getElementById("ast-tipo").value,
+          fecha: document.getElementById("ast-fecha").value,
+          hora: document.getElementById("ast-hora").value,
+          presentesMap: presentesMap,
+          observaciones: document.getElementById("ast-obs").value
+        }));
+      } catch (e) {}
+    }
+
+    function restaurarBorradorGeneral() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY_GENERAL);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        document.getElementById("gen-servicio").value = d.servicio || "";
+        document.getElementById("gen-fecha").value = d.fecha || "";
+        document.getElementById("gen-hora").value = d.hora || "";
+        document.getElementById("gen-sector").value = d.sector || "";
+        marcarChecks("gen-mm-cia", d.materialMayorCia);
+        document.getElementById("gen-enviado-al").value = d.enviadoAl || "";
+        document.getElementById("gen-juzgado").value = d.juzgado || "";
+        document.getElementById("gen-oficio").value = d.oficio || "";
+        document.getElementById("gen-rol").value = d.rol || "";
+
+        document.getElementById("gen-direccion").value = d.direccion || "";
+        document.getElementById("gen-esquina").value = d.esquina || "";
+        document.getElementById("gen-poblacion").value = d.poblacion || "";
+        document.getElementById("gen-block").value = d.block || "";
+        document.getElementById("gen-casa-depto").value = d.casaDepto || "";
+        document.getElementById("gen-comuna").value = d.comuna || "Rancagua";
+        document.getElementById("gen-ocupado-por").value = d.ocupadoPor || "";
+        document.getElementById("gen-ci").value = d.ci || "";
+        document.getElementById("gen-calidad-ocupante").value = d.calidadOcupante || "";
+        document.getElementById("gen-gf-adultos").value = d.gfAdultos || "0";
+        document.getElementById("gen-gf-niños").value = d.gfNinos || "0";
+
+        marcarChecks("gen-caract-lugar", d.caracteristicasLugar);
+        document.getElementById("gen-pisos").value = d.pisos || "";
+        document.getElementById("gen-veh-tipo").value = d.vehiculoTipo || "";
+        document.getElementById("gen-veh-marca-patente").value = d.vehiculoMarcaPatente || "";
+        marcarChecks("gen-construccion", d.tipoConstruccion);
+        marcarChecks("gen-ubicacion-foco", d.lugarUbicacionFoco);
+
+        document.getElementById("gen-origen").value = d.origen || "";
+        document.getElementById("gen-causa").value = d.causa || "";
+        marcarChecks("gen-gas-contenedor", d.gasContenedor);
+        marcarChecks("gen-gas-tipo", d.gasTipo);
+        document.getElementById("gen-gas-capacidad").value = d.gasCapacidad || "";
+        document.getElementById("gen-gas-distribuidora").value = d.gasDistribuidora || "";
+        document.getElementById("gen-gas-fabricante").value = d.gasFabricante || "";
+
+        document.getElementById("gen-dano-vivienda").value = d.danoVivienda || "";
+        document.getElementById("gen-dano-enseres").value = d.danoEnseres || "";
+        document.getElementById("gen-dano-vehiculo").value = d.danoVehiculo || "";
+        document.getElementById("gen-dano-techo").value = d.danoTecho || "";
+
+        marcarChecks("gen-matpel", d.matpelTipos);
+        document.getElementById("gen-matpel-productos").value = d.matpelProductos || "";
+        document.getElementById("gen-matpel-cantidad").value = d.matpelCantidad || "";
+        document.getElementById("gen-matpel-obs").value = d.matpelObs || "";
+
+        document.getElementById("gen-apoyo-cuerpos").value = d.apoyoCuerpos || "";
+        document.getElementById("gen-apoyo-motivo").value = d.apoyoMotivo || "";
+        document.getElementById("gen-ambulancia").value = d.ambulancia || "";
+        document.getElementById("gen-carabineros-cargo").value = d.carabinerosCargo || "";
+        document.getElementById("gen-carabineros-patrulla").value = d.carabinerosPatrulla || "";
+        document.getElementById("gen-of-emergencia").value = d.oficinaEmergencia || "";
+        document.getElementById("gen-otros-apoyos").value = d.otrosApoyos || "";
+
+        document.getElementById("gen-cargo-acto-nombre").value = d.oficialCargoActoNombre || "";
+        document.getElementById("gen-cargo-acto-grado").value = d.oficialCargoActoGrado || "";
+        document.getElementById("gen-cargo-cia-nombre").value = d.voluntarioCargoCiaNombre || "";
+        document.getElementById("gen-cargo-cia-grado").value = d.voluntarioCargoCiaGrado || "";
+
+        document.getElementById("gen-lesionados").value = d.lesionadosFallecidos || "";
+        if (Array.isArray(d.otrasPropiedades)) {
+          d.otrasPropiedades.forEach(p => agregarPropiedadAfectada(p));
+        }
+
+        document.getElementById("gen-cias-concurrentes").value = d.companiasConcurrentes || "";
+        marcarChecks("gen-apoyo-inv", d.apoyoInvestigacion);
+        document.getElementById("gen-est-grado").value = d.estadisticaGrado || "";
+        document.getElementById("gen-est-nombre").value = d.estadisticaNombre || "";
+        document.getElementById("gen-est-cia").value = d.estadisticaCia || "";
+
+        document.getElementById("gen-seguro-tiene").value = d.seguroTiene || "No";
+        document.getElementById("gen-seguro-cia").value = d.seguroCia || "";
+        document.getElementById("gen-seguro-especies").value = d.seguroEspecies || "";
+
+        chkConstancia.checked = !!d.constanciaActiva;
+        bloqueConstancia.classList.toggle("d-none", !chkConstancia.checked);
+        if (d.constancia) {
+          document.getElementById("gen-const-nombre").value = d.constancia.nombre || "";
+          document.getElementById("gen-const-cia").value = d.constancia.cia || "1ª";
+          document.getElementById("gen-const-registro").value = d.constancia.registro || "";
+          document.getElementById("gen-const-comisaria").value = d.constancia.comisaria || "";
+          document.getElementById("gen-const-libro").value = d.constancia.libro || "";
+          document.getElementById("gen-const-hoja").value = d.constancia.hoja || "";
+          document.getElementById("gen-const-parrafo").value = d.constancia.parrafo || "";
+          document.getElementById("gen-const-fecha").value = d.constancia.fecha || "";
+          document.getElementById("gen-const-dejada-por").value = d.constancia.dejadaPor || "";
+          document.getElementById("gen-const-cargo").value = d.constancia.cargo || "";
+        }
+
+        if (Array.isArray(d.asistentes)) {
+          listaAsistentes.push(...d.asistentes);
+          selectorAsistentes.render();
+        }
+        chkCuartel.checked = !!d.enCuartelActivo;
+        bloqueCuartel.classList.toggle("d-none", !chkCuartel.checked);
+        if (Array.isArray(d.cuartel)) {
+          listaCuartel.push(...d.cuartel);
+          selectorCuartel.render();
+        }
+        document.getElementById("gen-obs").value = d.observaciones || "";
+      } catch (e) {}
+    }
+
+    function restaurarBorradorVehicular() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY_VEHICULAR);
+        if (!raw) {
+          agregarVehiculoRescate();
+          return;
+        }
+        const d = JSON.parse(raw);
+        document.getElementById("veh-fecha").value = d.fecha || "";
+        document.getElementById("veh-hora").value = d.hora || "";
+        document.getElementById("veh-guardia").value = d.guardiaNocturna || "";
+        document.getElementById("veh-comuna").value = d.comuna || "Rancagua";
+        document.getElementById("veh-direccion").value = d.direccion || "";
+        document.getElementById("veh-esquina").value = d.esquina || "";
+        marcarChecks("veh-mm-cia", d.materialMayorCia);
+        marcarChecks("veh-tipo-accidente", d.tipoAccidente);
+
+        if (Array.isArray(d.vehiculos) && d.vehiculos.length > 0) {
+          d.vehiculos.forEach(v => agregarVehiculoRescate(v));
+        } else {
+          agregarVehiculoRescate();
+        }
+
+        document.getElementById("veh-mm-collares").value = d.collares || "0";
+        document.getElementById("veh-mm-tablas").value = d.tablasEspinales || "0";
+        document.getElementById("veh-mm-chalecos").value = d.chalecoExtricacion || "0";
+        document.getElementById("veh-mm-pulpos").value = d.pulpos || "0";
+
+        marcarChecks("veh-oficial-cia", d.oficialCiaGrados);
+        document.getElementById("veh-oficial-cia-nombre").value = d.oficialCiaNombre || "";
+        marcarChecks("veh-oficial-cuerpo", d.oficialCuerpoGrados);
+        document.getElementById("veh-oficial-cuerpo-nombre").value = d.oficialCuerpoNombre || "";
+
+        marcarChecks("veh-mm-conc", d.materialMayorConcurrente);
+        document.getElementById("veh-mm-otro").value = d.materialMayorOtro || "";
+
+        document.getElementById("veh-amb-procedencia").value = d.ambulanciaProcedencia || "";
+        document.getElementById("veh-amb-patente").value = d.ambulanciaPatente || "";
+        document.getElementById("veh-carab-cargo").value = d.carabinerosCargo || "";
+        document.getElementById("veh-carab-patente").value = d.carabinerosPatente || "";
+        document.getElementById("veh-otras-inst").value = d.otrasInstituciones || "";
+
+        if (Array.isArray(d.asistentes)) {
+          listaRescate.push(...d.asistentes);
+          selectorRescate.render();
+        }
+        document.getElementById("veh-obs").value = d.observaciones || "";
+      } catch (e) {
+        agregarVehiculoRescate();
+      }
+    }
+
+    function restaurarBorradorAsistencia() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY_ASISTENCIA);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        document.getElementById("ast-tipo").value = d.tipoCitacion || "";
+        document.getElementById("ast-fecha").value = d.fecha || "";
+        document.getElementById("ast-hora").value = d.hora || "";
+        document.getElementById("ast-obs").value = d.observaciones || "";
+        if (d.presentesMap && typeof d.presentesMap === "object") {
+          presentesMap = d.presentesMap;
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById("form-general").addEventListener("input", guardarBorradorGeneral);
+    document.getElementById("form-general").addEventListener("change", guardarBorradorGeneral);
+    document.getElementById("form-vehicular").addEventListener("input", guardarBorradorVehicular);
+    document.getElementById("form-vehicular").addEventListener("change", guardarBorradorVehicular);
+    document.getElementById("form-asistencia").addEventListener("input", guardarBorradorAsistencia);
+
+    function resetearFormularioGeneral() {
+      document.getElementById("form-general").reset();
+      selectorAsistentes.limpiar();
+      selectorCuartel.limpiar();
+      bloqueCuartel.classList.add("d-none");
+      bloqueConstancia.classList.add("d-none");
+      contPropiedades.innerHTML = "";
+      contadorPropiedades = 0;
+      document.getElementById("gen-comuna").value = "Rancagua";
+      localStorage.removeItem(DRAFT_KEY_GENERAL);
+    }
+
+    function resetearFormularioVehicular() {
+      document.getElementById("form-vehicular").reset();
+      selectorRescate.limpiar();
+      contVehiculos.innerHTML = "";
+      contadorVehiculos = 0;
+      agregarVehiculoRescate();
+      document.getElementById("veh-comuna").value = "Rancagua";
+      localStorage.removeItem(DRAFT_KEY_VEHICULAR);
+    }
+
+    document.getElementById("btn-limpiar-general").addEventListener("click", () => {
+      if (confirm("¿Limpiar todos los datos escritos en el Parte de Servicio?")) {
+        resetearFormularioGeneral();
+      }
+    });
+
+    document.getElementById("btn-limpiar-vehicular").addEventListener("click", () => {
+      if (confirm("¿Limpiar todos los datos escritos en el Parte de Rescate?")) {
+        resetearFormularioVehicular();
+      }
+    });
+
+    restaurarBorradorGeneral();
+    restaurarBorradorVehicular();
+    restaurarBorradorAsistencia();
+
+    /* ASISTENCIA TÁCTIL EN CELULAR */
+    const tbodyAsistenciaFull = document.getElementById("tabla-asistencia-completa");
+    const filtroAsistencia = document.getElementById("filtro-asistencia");
+    const contadorAsistencia = document.getElementById("contador-asistencia");
+
+    function actualizarContador() {
+      const total = Object.values(presentesMap).filter(Boolean).length;
+      contadorAsistencia.textContent = `${total} / ${voluntarios.length} Presentes`;
+    }
+
+    function renderAsistenciaCompleta() {
+      const q = normalizar(filtroAsistencia.value);
+      tbodyAsistenciaFull.innerHTML = "";
+      const filtrados = voluntarios.filter(v =>
+        normalizar(v.nombre).includes(q) || String(v.num) === q
+      );
+
+      if (filtrados.length === 0) {
+        tbodyAsistenciaFull.innerHTML = `<tr><td colspan="4" class="text-center">Sin coincidencias.</td></tr>`;
+        return;
+      }
+
+      filtrados.forEach(v => {
+        const checked = !!presentesMap[v.num];
+        const tr = document.createElement("tr");
+        if (checked) tr.classList.add("presente");
+        tr.innerHTML = `
+          <td class="text-center"><strong>${v.num}</strong></td>
+          <td>${v.nombre}</td>
+          <td class="text-center">${v.tipo}</td>
+          <td class="text-center">
+            <input type="checkbox" class="chk-pres" data-num="${v.num}" ${checked ? "checked" : ""}>
+          </td>
+        `;
+        const chk = tr.querySelector(".chk-pres");
+
+        tr.addEventListener("click", (e) => {
+          if (e.target !== chk) {
+            chk.checked = !chk.checked;
+          }
+          presentesMap[v.num] = chk.checked;
+          tr.classList.toggle("presente", chk.checked);
+          actualizarContador();
+          guardarBorradorAsistencia();
+        });
+
+        tbodyAsistenciaFull.appendChild(tr);
+      });
+      actualizarContador();
+    }
+
+    filtroAsistencia.addEventListener("input", renderAsistenciaCompleta);
+    document.getElementById("btn-limpiar-asistencia").addEventListener("click", () => {
+      presentesMap = {};
+      renderAsistenciaCompleta();
+      guardarBorradorAsistencia();
+    });
+
+    /* BACKEND (Apps Script) */
+    const VOL_CACHE_KEY = "bomba_ohiggins_voluntarios_v1";
+    const COLA_KEY = "bomba_ohiggins_cola_v1";
+
+    async function llamarBackend(accion, datos) {
+      if (!CONFIG || !CONFIG.BACKEND_URL || CONFIG.BACKEND_URL.indexOf("PEGAR") === 0) {
+        const e = new Error("La app no tiene configurada la dirección del servidor (config.js).");
+        e.codigo = "CONFIG"; throw e;
+      }
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 45000);
+      try {
+        const resp = await fetch(CONFIG.BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ accion: accion, datos: datos }),
+          signal: ctrl.signal
+        });
+        const json = await resp.json();
+        if (!json.ok) { const e = new Error(json.error || "Error del servidor."); e.codigo = json.codigo || "ERROR"; throw e; }
+        return json;
+      } finally { clearTimeout(t); }
+    }
+
+    function aplicarVoluntarios(data) {
+      voluntarios = Array.isArray(data) ? data : [];
+      voluntarios.forEach(v => {
+        if (typeof presentesMap[v.num] === "undefined") presentesMap[v.num] = false;
+      });
+      renderAsistenciaCompleta();
+    }
+
+    async function cargarVoluntarios() {
+      const res = await llamarBackend("voluntarios");
+      try { localStorage.setItem(VOL_CACHE_KEY, JSON.stringify(res.voluntarios)); } catch (e) {}
+      aplicarVoluntarios(res.voluntarios);
+    }
+
+    /* COLA DE PARTES PENDIENTES (SIN SEÑAL) */
+    function leerCola() { try { return JSON.parse(localStorage.getItem(COLA_KEY) || "[]"); } catch (e) { return []; } }
+    function guardarCola(c) { try { localStorage.setItem(COLA_KEY, JSON.stringify(c)); } catch (e) {} mostrarCola(); }
+    function mostrarCola() {
+      const n = leerCola().length;
+      document.getElementById("cola-bar").classList.toggle("visible", n > 0);
+      document.getElementById("cola-texto").textContent = n + (n === 1 ? " parte pendiente de envío" : " partes pendientes de envío");
+    }
+    let vaciando = false;
+    async function vaciarCola() {
+      if (vaciando || !navigator.onLine) return;
+      vaciando = true;
+      try {
+        let cola = leerCola();
+        while (cola.length > 0) {
+          try {
+            await llamarBackend("enviar", cola[0]);
+            cola.shift(); guardarCola(cola);
+          } catch (err) {
+            break;
+          }
+        }
+      } finally { vaciando = false; }
+    }
+    document.getElementById("cola-btn").addEventListener("click", vaciarCola);
+    window.addEventListener("online", vaciarCola);
+    mostrarCola();
+
+    /* ARRANQUE */
+    (function iniciarApp() {
+      try {
+        const cache = JSON.parse(localStorage.getItem(VOL_CACHE_KEY) || "null");
+        if (cache) aplicarVoluntarios(cache);
+      } catch (e) {}
+      if (navigator.onLine) {
+        cargarVoluntarios().then(vaciarCola).catch(() => {});
+      }
+    })();
+
+    /* ENVÍO DE FORMULARIOS */
+    function enviarFormulario(formId, btnId, alertaId, construirPayload, limpiarExtra) {
+      const form = document.getElementById(formId);
+      const btn = document.getElementById(btnId);
+      const alerta = document.getElementById(alertaId);
+
+      function mostrar(texto, clase) {
+        alerta.textContent = texto;
+        alerta.className = "alerta " + clase;
+        alerta.style.display = "";
+        alerta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const txtOriginal = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Enviando parte...";
+        alerta.className = "alerta";
+        alerta.style.display = "none";
+
+        const payload = construirPayload();
+        payload.idEnvio = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+        try {
+          if (!navigator.onLine) { const e0 = new Error("sin red"); e0.sinRed = true; throw e0; }
+          const res = await llamarBackend("enviar", payload);
+          mostrar((res && res.mensaje) || "Parte enviado correctamente.", "ok");
+          if (limpiarExtra) limpiarExtra();
+        } catch (err) {
+          if (err.codigo) {
+            mostrar("Error al enviar: " + err.message, "err");
+          } else {
+            // Sin señal o tiempo agotado: se guarda y se enviará solo
+            const cola = leerCola(); cola.push(payload); guardarCola(cola);
+            mostrar("Sin señal: el parte quedó guardado en este teléfono y se enviará automáticamente cuando vuelva la conexión.", "ok");
+            if (limpiarExtra) limpiarExtra();
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = txtOriginal;
+        }
+      });
+    }
+
+    enviarFormulario(
+      "form-general", "btn-enviar-general", "alerta-general",
+      construirPayloadGeneral,
+      resetearFormularioGeneral
+    );
+
+    enviarFormulario(
+      "form-vehicular", "btn-enviar-vehicular", "alerta-vehicular",
+      construirPayloadVehicular,
+      resetearFormularioVehicular
+    );
+
+    enviarFormulario(
+      "form-asistencia", "btn-enviar-asistencia", "alerta-asistencia",
+      () => ({
+        modulo: "asistencia",
+        tipoCitacion: document.getElementById("ast-tipo").value,
+        fecha: document.getElementById("ast-fecha").value,
+        hora: document.getElementById("ast-hora").value,
+        presentes: voluntarios.filter(v => !!presentesMap[v.num]),
+        observaciones: document.getElementById("ast-obs").value
+      }),
+      () => {
+        document.getElementById("form-asistencia").reset();
+        presentesMap = {};
+        renderAsistenciaCompleta();
+        localStorage.removeItem(DRAFT_KEY_ASISTENCIA);
+      }
+    );
+
+    /* PWA: SERVICE WORKER E INSTALACIÓN */
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
+    (function instalacion() {
+      const bar = document.getElementById("install-bar");
+      const txt = document.getElementById("install-texto");
+      const btnI = document.getElementById("install-btn");
+      const yaInstalada = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+      if (yaInstalada || localStorage.getItem("bomba_install_cerrado")) return;
+      let evento = null;
+      document.getElementById("install-cerrar").addEventListener("click", () => {
+        bar.classList.remove("visible"); try { localStorage.setItem("bomba_install_cerrado", "1"); } catch (e) {}
+      });
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault(); evento = e;
+        txt.textContent = "Instala esta app en tu teléfono:";
+        btnI.style.display = ""; bar.classList.add("visible");
+      });
+      btnI.addEventListener("click", async () => {
+        if (!evento) return; evento.prompt(); await evento.userChoice; bar.classList.remove("visible");
+      });
+      const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (esIOS) {
+        txt.textContent = "Para instalar: abre en Safari, toca Compartir ⬆️ y luego «Agregar a inicio».";
+        btnI.style.display = "none"; bar.classList.add("visible");
+      }
+    })();
+  </script>
+</body>
+</html>
